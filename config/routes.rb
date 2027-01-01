@@ -9,7 +9,14 @@ Rails.application.routes.draw do
       get "me", to: "sessions#show"
       delete "logout", to: "sessions#destroy"
       
-      resources :users, only: [:index]
+      resources :users, only: [:index, :create, :show, :update] do
+        member do
+          patch :activate
+          patch :deactivate
+        end
+      end
+
+      resources :roles, only: [:index, :show]
     end
   end 
 

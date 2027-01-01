@@ -1,5 +1,6 @@
 
 import React from 'react'
+
 import {
   BrowserRouter,
   Routes,
@@ -15,13 +16,22 @@ import Dashboard from './pages/Dashboard'
 import ProtectedRoute from './routes/ProtectedRoute'
 import GuestRoute from './routes/GuestRoute'
 
+import AppLayout from './layouts/AppLayout'
+
+import Users from './pages/Users'
+import AddUser from './pages/AddUser'
+import UserDetails from './pages/UserDetails'
+import EditUser from './pages/EditUser'
+
+
 function App() {
   return (
     <BrowserRouter>
+
       <AuthProvider>
+
         <Routes>
 
-          {/* Public route */}
           <Route
             path="/login"
             element={
@@ -31,22 +41,32 @@ function App() {
             }
           />
 
-          {/* Protected routes */}
           <Route element={<ProtectedRoute />}>
-            <Route
-              path="/dashboard"
-              element={<Dashboard />}
-            />
+
+            <Route element={<AppLayout />}>
+
+              <Route path="/users/new" element={<AddUser />} />
+
+              <Route path="/users/:id" element={<UserDetails />} />
+
+              <Route path="/users/:id/edit" element={<EditUser /> } />
+
+              <Route path="/dashboard" element={<Dashboard />} />
+
+              <Route path="/users" element={<Users />} />
+
+              <Route path="/roles" element={<div>Role Management - Coming Soon</div>} />
+
+            </Route>
+
           </Route>
 
-          {/* Default route */}
-          <Route
-            path="/"
-            element={<Navigate to="/dashboard" replace />}
-          />
+          <Route path="/" element={<Navigate to="/dashboard" replace />} />
 
         </Routes>
+
       </AuthProvider>
+
     </BrowserRouter>
   )
 }
